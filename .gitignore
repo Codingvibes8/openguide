@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated widget copy served by apps/web
+apps/web/public/og.js
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs / editor / os
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+coverage/
+
+# local tooling caches
+.turbo/
+.claude/ecc/install-state.json

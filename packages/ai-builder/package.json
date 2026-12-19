@@ -1,0 +1,30 @@
+{
+  "name": "@openguide/ai-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    ".": "./src/index.ts",
+    "./selector": "./src/dom-selector.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.125",
+    "@ai-sdk/google": "4.0.146",
+    "@ai-sdk/openai": "4.0.141",
+    "ai": "7.1.15",
+    "node-html-parser": "9.0.22",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

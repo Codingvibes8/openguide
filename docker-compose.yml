@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openguide
+      POSTGRES_PASSWORD: openguide
+      POSTGRES_DB: openguide
+    ports:
+      - "5432:5432"
+    volumes:
+      - openguide_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openguide -d openguide"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://openguide:openguide@postgres:5432/openguide
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-authjs}
+      AUTH_SECRET: ${AUTH_SECRET:-local-docker-secret-change-me-please-32chars}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@openguide.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-openguide-demo}
+      API_KEY_ENCRYPTION_KEY: ${API_KEY_ENCRYPTION_KEY:-local-docker-encryption-key-change-me}
+      USER_HASH_SALT: ${USER_HASH_SALT:-local-docker-user-hash-salt-change-me}
+      FEATURE_BILLING: ${FEATURE_BILLING:-false}
+      AI_DEFAULT_PROVIDER: ${AI_DEFAULT_PROVIDER:-openai}
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_PRO: ${STRIPE_PRICE_PRO:-}
+      STRIPE_PRICE_ENTERPRISE: ${STRIPE_PRICE_ENTERPRISE:-}
+    ports:
+      - "3000:3000"
+    command: >
+      sh -c "pnpm --filter @openguide/db db:migrate &&
+             pnpm --filter @openguide/db db:seed --if-empty &&
+             pnpm --filter @openguide/web start"
+
+volumes:
+  openguide_pgdata:

@@ -1,0 +1,36 @@
+{
+  "name": "openguide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenGuide — open-source, self-hostable in-app onboarding and product tour platform.",
+  "license": "AGPL-3.0-or-later",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check:any": "node scripts/check-any.mjs",
+    "verify": "pnpm check:any && pnpm typecheck && pnpm test && pnpm build",
+    "db:generate": "pnpm --filter @openguide/db db:generate",
+    "db:migrate": "pnpm --filter @openguide/db db:migrate",
+    "db:seed": "pnpm --filter @openguide/db db:seed",
+    "widget:build": "pnpm --filter @openguide/widget build",
+    "widget:size": "pnpm --filter @openguide/widget size"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17",
+    "typescript": "6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "@tailwindcss/oxide",
+      "unrs-resolver"
+    ]
+  }
+}
