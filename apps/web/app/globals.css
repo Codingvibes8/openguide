@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme {
+  --color-ink-950: #06090e;
+  --color-ink-900: #090d14;
+  --color-ink-850: #0c121b;
+  --color-ink-800: #101823;
+  --color-ink-750: #141e2c;
+  --color-ink-700: #1b2839;
+  --color-ink-600: #26364c;
+  --color-ink-500: #33465f;
+
+  --color-mist-50: #f2f7fd;
+  --color-mist-100: #e2eaf4;
+  --color-mist-200: #c4d1e2;
+  --color-mist-300: #a0b2c9;
+  --color-mist-400: #8296af;
+  --color-mist-500: #667a93;
+  --color-mist-600: #4d5f76;
+
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-signal-200: #fde68a;
+  --color-signal-300: #fcd34d;
+  --color-signal-400: #fbbf24;
+  --color-signal-500: #f59e0b;
+  --color-signal-600: #d97706;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-ink-950);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(1100px 620px at 88% -12%, rgba(16, 185, 129, 0.11), transparent 62%),
+    radial-gradient(900px 520px at -12% -4%, rgba(245, 158, 11, 0.065), transparent 58%);
+  background-attachment: fixed;
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #26364c transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #26364c;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes og-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.og-rise {
+  animation: og-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.og-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(38, 54, 76, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 54, 76, 0.35) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.og-scrollbar-none {
+  scrollbar-width: none;
+}
+.og-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

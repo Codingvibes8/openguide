@@ -6,7 +6,8 @@
   "license": "AGPL-3.0-or-later",
   "exports": {
     ".": "./src/index.ts",
-    "./selector": "./src/dom-selector.ts"
+    "./selector": "./src/dom-selector.ts",
+    "./selector-safety": "./src/selector-safety.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
