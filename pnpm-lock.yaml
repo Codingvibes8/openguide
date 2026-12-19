@@ -147,9 +147,6 @@ importers:
 
   apps/widget:
     dependencies:
-      '@floating-ui/dom':
-        specifier: 1.8.1
-        version: 1.8.1
       preact:
         specifier: 10.27.2
         version: 10.27.2
@@ -157,6 +154,9 @@ importers:
       '@openguide/db':
         specifier: workspace:*
         version: link:../../packages/db
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
       typescript:
         specifier: 6.0.3
         version: 6.0.3
