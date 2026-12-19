@@ -114,8 +114,12 @@ export function isSafeSelector(selector: string): boolean {
       } else if (char === "[") {
         i += 1;
         if (i >= len || !/[A-Za-z_]/.test(input[i] ?? "")) return false;
+        const attrStart = i;
         i += 1;
         while (i < len && /[A-Za-z0-9_:-]/.test(input[i] ?? "")) i += 1;
+        const attrName = input.slice(attrStart, i).toLowerCase();
+        // Inline event-handler attributes are never valid tour targets.
+        if (attrName.startsWith("on")) return false;
         skipSpace();
         if (input[i] !== "]") {
           if (input[i] !== "=") return false;
@@ -127,11 +131,15 @@ export function isSafeSelector(selector: string): boolean {
             const valueStart = i;
             while (i < len && input[i] !== quote) {
               const valueChar = input[i] ?? "";
-              if (valueChar === "\\" || valueChar === "\n" || valueChar === "\r") return false;
+              if (valueChar === "\\" || valueChar === "\n" || valueChar === "\r" || valueChar === "<" || valueChar === ">") {
+                return false;
+              }
               i += 1;
             }
             if (i >= len) return false;
             if (i - valueStart > 120) return false;
+            const attrValue = input.slice(valueStart, i);
+            if (/(?:javascript|vbscript)\s*:/i.test(attrValue) || /^\s*data:/i.test(attrValue)) return false;
             i += 1;
           } else {
             const valueStart = i;
